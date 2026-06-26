@@ -6,7 +6,7 @@ import ChatWindow from "./components/ChatWindow";
 import Navbar from "./components/Navbar";
 import Sidebar from "./components/Sidebar";
 import { useEffect, useState } from "react";
-import socket from "@/lib/socket";
+// import socket from "@/lib/socket";
 
 
 
@@ -23,7 +23,6 @@ export default function Home() {
       savedMessage.sender === curr_user._id
         ? savedMessage.receiver
         : savedMessage.sender;
-
     setChats(prev => ({
 
       ...prev,
@@ -43,6 +42,9 @@ export default function Home() {
 
     const temp = await fetch("/api/user", {
       method: "POST",
+      headers: {
+    "Content-Type": "application/json",
+  },
       body: JSON.stringify({
         name: session.user.name,
         email: session.user.email,
@@ -90,35 +92,35 @@ useEffect(() => {
   initialize(session);
 }, [session]);
 
-useEffect(() => {
-  socket.connect();
+// useEffect(() => {
+//   socket.connect();
 
-  return () => {
-    socket.disconnect();
-  };
-}, []);
+//   return () => {
+//     socket.disconnect();
+//   };
+// }, []);
 
 
-useEffect(() => {
-    if (!curr_user?._id) return;
+// useEffect(() => {
+//     if (!curr_user?._id) return;
 
-    socket.emit("register", curr_user._id);
+//     socket.emit("register", curr_user._id);
 
-}, [curr_user?._id]);
+// }, [curr_user?._id]);
 
-useEffect(() => {
-    if (!curr_user) return;
+// useEffect(() => {
+//     if (!curr_user) return;
 
-    const handleReceiveMessage = (message) => {
-      addMessage(message);
-    };
+//     const handleReceiveMessage = (message) => {
+//       addMessage(message);
+//     };
 
-    socket.on("receive-message", handleReceiveMessage);
+//     socket.on("receive-message", handleReceiveMessage);
 
-    return () => {
-      socket.off("receive-message", handleReceiveMessage);
-    };
-}, [curr_user]);
+//     return () => {
+//       socket.off("receive-message", handleReceiveMessage);
+//     };
+// }, [curr_user]);
 
 
 
